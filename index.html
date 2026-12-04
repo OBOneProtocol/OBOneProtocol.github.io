@@ -44,13 +44,13 @@
 
 <section id="stats" aria-labelledby="stats-h"><div class="wrap">
 <h2 id="stats-h" class="sr">Live GitHub stats</h2>
-<div class="stats" id="stats" hidden>
-<div class="card stat rv"><div class="n" data-key="merged">0</div><div class="l">Merged upstream PRs</div></div>
-<div class="card stat rv"><div class="n" data-key="repos">0</div><div class="l">Projects with my merged fixes</div></div>
-<div class="card stat rv"><div class="n" data-key="open">0</div><div class="l">PRs in maintainer review</div></div>
+<div class="stats" id="stats-grid" hidden>
+<div class="card stat rv"><div class="n" data-key="merged">0</div><div class="l">Pull requests I opened, merged into other people&rsquo;s projects</div></div>
+<div class="card stat rv"><div class="n" data-key="repos">0</div><div class="l">Projects that merged a pull request I opened</div></div>
+<div class="card stat rv" data-live-only><div class="n" data-key="open">0</div><div class="l">Pull requests I opened, waiting on maintainer review</div></div>
 </div>
 <p id="stats-fallback" hidden>Live counts unavailable right now. See the pull requests below.</p>
-<p class="cap">Pulled live from GitHub. Every fix includes a test.</p>
+<p class="cap" id="stats-cap">Counted live from GitHub. The co-authored agent-browser fix below was merged under the maintainer&rsquo;s pull request, so it is not counted. Every fix includes a test.</p>
 </div></section>
 
 <section id="work" aria-labelledby="work-h"><div class="wrap">

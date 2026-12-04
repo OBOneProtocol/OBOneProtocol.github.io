@@ -75,14 +75,24 @@ function load(){
     return d;
   });
 }
-var box=$("#stats"),fbk=$("#stats-fallback");
+var box=$("#stats-grid"),fbk=$("#stats-fallback"),cap=$("#stats-cap");
+function showStats(d){
+  box.hidden=false;
+  var go=function(){box.querySelectorAll(".n").forEach(function(n){var v=d[n.getAttribute("data-key")];if(typeof v==="number")countUp(n,v)})};
+  if("IntersectionObserver" in window&&!reduce){
+    var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.3});o.observe(box);
+  }else go();
+}
 if(box){
-  load().then(function(d){
-    box.hidden=false;
-    var go=function(){box.querySelectorAll(".n").forEach(function(n){countUp(n,d[n.getAttribute("data-key")])})};
-    if("IntersectionObserver" in window&&!reduce){
-      var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.3});o.observe(box);
-    }else go();
-  }).catch(function(){box.hidden=true;fbk.hidden=false;var cap=$(".cap");if(cap)cap.hidden=true});
+  load().then(showStats).catch(function(){
+    /* live API failed: fall back to the dated counts committed in data/stats.json */
+    return get("data/stats.json").then(function(d){
+      if(typeof d.merged!=="number"||typeof d.repos!=="number"||!/^\d{4}-\d{2}-\d{2}$/.test(d.as_of))throw new Error("bad");
+      box.querySelectorAll("[data-live-only]").forEach(function(e){e.hidden=true});
+      box.classList.add("two");
+      if(cap)cap.textContent="As of "+d.as_of+": "+d.merged+" merged pull requests across "+d.repos+" projects, counted from the list below. Live counts are unavailable right now.";
+      showStats(d);
+    });
+  }).catch(function(){box.hidden=true;fbk.hidden=false;if(cap)cap.hidden=true});
 }
 })();
