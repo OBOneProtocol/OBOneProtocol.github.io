@@ -9,6 +9,8 @@
 .paper h3{font-size:14px;margin:8px 0 2px}.paper h3 span{font-weight:400;color:var(--muted)}
 .paper ul{margin:2px 0 4px;padding-left:18px}.paper li{margin-bottom:1px}
 .paper p{margin:0 0 4px}
+.paper .meta{overflow-wrap:anywhere}
+@media(max-width:480px){.rs{padding:0 12px}.paper{padding:20px 16px}}
 @media print{
 @page{size:Letter;margin:.4in}
 :root,:root[data-theme=light],:root[data-theme=dark]{--bg:#fff;--card:#fff;--line:#999;--text:#000;--muted:#222;--blue:#000}
