@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://oboneprotocol.github.io/sitemap.xml
