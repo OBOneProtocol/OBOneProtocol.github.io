@@ -8,14 +8,14 @@
 <link rel="canonical" href="https://oboneprotocol.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jesse Obymako: AI automation with a human in the lead">
-<meta property="og:description" content="Service desk roots, AI workflow automation and cloud tooling. Upstream fixes merged and in review, every one backed by a test.">
+<meta property="og:description" content="Service desk roots, AI workflow automation and cloud tooling. Merged upstream fixes, every one backed by a test.">
 <meta property="og:url" content="https://oboneprotocol.github.io/">
 <meta property="og:image" content="https://oboneprotocol.github.io/img/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AI automation with a human in the lead.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jesse Obymako: AI automation with a human in the lead">
-<meta name="twitter:description" content="Service desk roots, AI workflow automation and cloud tooling. Upstream fixes merged and in review, every one backed by a test.">
+<meta name="twitter:description" content="Service desk roots, AI workflow automation and cloud tooling. Merged upstream fixes, every one backed by a test.">
 <meta name="twitter:image" content="https://oboneprotocol.github.io/img/og-image.png">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
@@ -35,7 +35,7 @@
 <div>
 <p class="eyebrow">IT support and systems &middot; AI workflow automation &middot; Cloud</p>
 <h1>AI automation with <em>a human in the lead.</em></h1>
-<p class="sub">More than four years on an enterprise service desk taught me to find the failure people can&rsquo;t see. Now I design and run AI workflows and cloud tooling: I set the scope, decide what the agents can touch, and review and sign off on everything that ships under my name.</p>
+<p class="sub">More than four years on an enterprise service desk, and now merged fixes in open-source projects like conductor and career-ops, each with a test. I design and run AI workflows and cloud tooling: I set the scope, decide what each specialist can change, and sign off on everything that ships under my name.</p>
 <div class="term" role="img" aria-label="Terminal tagline cycling through my working rules"><div class="term-h" aria-hidden="true"><i></i><i></i><i></i></div><div class="term-b" id="tagline" aria-hidden="true"><span class="p">$ reproduce --issue</span>    <span class="c"># failing test before the fix</span></div></div>
 <div class="btns"><a class="btn primary" href="#work">View the work</a><a class="btn" href="resume.pdf" download>Download resume</a><a class="btn" href="resume.html">Web resume</a></div>
 </div>
@@ -59,6 +59,7 @@
 <article class="card feat rv"><h3>llmops-infra-guide</h3><p>An LLM drafts a Dockerfile, <code>docker build</code> validates it, and the build errors feed the next attempt. A generate-and-validate loop with documented samples for Flask, Node.js and Go.</p><ul class="chips"><li>LLMOps</li><li>Docker</li><li>Python</li><li>Node.js</li><li>Go</li></ul><a class="go" href="https://github.com/OBOneProtocol/llmops-infra-guide">View on GitHub<span class="sr"> (llmops-infra-guide)</span></a></article>
 <h3 class="sub3">Merged upstream <span class="merged-tag">merged</span></h3>
 <div class="grid">
+<article class="card rv"><h3>conductor #1831: MySQL unack sweep</h3><p>The unack sweep stays scheduled after a failed run, so a dropped database connection no longer strands workflows until restart.</p><ul class="chips"><li>Java</li><li>MySQL</li><li>Workflow engine</li><li class="t">Test added</li></ul><p><img class="badge" src="https://img.shields.io/github/pulls/detail/state/conductor-oss/conductor/1831" alt="Pull request state" loading="lazy" height="20"> <a class="go" href="https://github.com/conductor-oss/conductor/pull/1831">Read the pull request<span class="sr"> for conductor #1831</span></a></p></article>
 <article class="card rv"><h3>career-ops #7800: Windows test timeouts</h3><p>Two child-process limits in the liveness test were fixed at 20s and 15s, so slow start-up on Windows CI timed out a correct CLI and dropped approved PRs from the merge queue. Both now scale with the suite budget, and a new case keeps a real hang failing.</p><ul class="chips"><li>Node.js</li><li>CI</li><li class="t">Test added</li></ul><p><img class="badge" src="https://img.shields.io/github/pulls/detail/state/career-ops-hq/career-ops/7800" alt="Pull request state" loading="lazy" height="20"> <a class="go" href="https://github.com/career-ops-hq/career-ops/pull/7800">Read the pull request<span class="sr"> for career-ops #7800</span></a></p></article>
 <article class="card rv"><h3>career-ops #7098: Updater drift reporting</h3><p>When the commit lookup failed, the updater said &ldquo;up to date&rdquo;. It now reports drift, and a test stubs the failed lookup.</p><ul class="chips"><li>Node.js</li><li>Reliability</li><li class="t">Test added</li></ul><p><img class="badge" src="https://img.shields.io/github/pulls/detail/state/career-ops-hq/career-ops/7098" alt="Pull request state" loading="lazy" height="20"> <a class="go" href="https://github.com/career-ops-hq/career-ops/pull/7098">Read the pull request<span class="sr"> for career-ops #7098</span></a></p></article>
 <article class="card rv"><h3>career-ops #3711: Playwright MCP detection</h3><p>Detects project-scoped Playwright MCP installs, with precedence-aware config resolution and regression tests.</p><ul class="chips"><li>Playwright</li><li>MCP</li><li>Config</li><li class="t">Test added</li></ul><p><img class="badge" src="https://img.shields.io/github/pulls/detail/state/career-ops-hq/career-ops/3711" alt="Pull request state" loading="lazy" height="20"> <a class="go" href="https://github.com/career-ops-hq/career-ops/pull/3711">Read the pull request<span class="sr"> for career-ops #3711</span></a></p></article>
@@ -67,14 +68,13 @@
 <article class="card rv"><h3>ttt #1601: Indent settings for new buffers</h3><p>New untitled buffers inherit the editor&rsquo;s <code>insertSpaces</code> and <code>tabSize</code> settings, verified against the built binary.</p><ul class="chips"><li>Editor</li><li>Bug fix</li><li class="t">Test added</li></ul><p><img class="badge" src="https://img.shields.io/github/pulls/detail/state/eugenioenko/ttt/1601" alt="Pull request state" loading="lazy" height="20"> <a class="go" href="https://github.com/eugenioenko/ttt/pull/1601">Read the pull request<span class="sr"> for ttt #1601</span></a></p></article>
 <article class="card rv"><h3>agent-browser #2737: Cross-origin iframe selector (co-author)</h3><p><code>frame "#selector"</code> resolves cross-origin iframes. The maintainer folded my fix from #2549 into #2737 with the other iframe targeting fixes and credited me as co-author.</p><ul class="chips"><li>Browser automation</li><li>Chrome</li><li class="t">E2E test</li></ul><p><img class="badge" src="https://img.shields.io/github/pulls/detail/state/vercel-labs/agent-browser/2737" alt="Pull request state" loading="lazy" height="20"> <a class="go" href="https://github.com/vercel-labs/agent-browser/pull/2737">Read the pull request<span class="sr"> for agent-browser #2737</span></a></p></article>
 </div>
-<h3 class="sub3">In review upstream</h3>
-<div class="grid">
-<article class="card rv"><h3>conductor #1831: MySQL unack sweep</h3><p>The unack sweep stays scheduled after a failed run, so a dropped database connection no longer strands workflows until restart.</p><ul class="chips"><li>Java</li><li>MySQL</li><li>Workflow engine</li><li class="t">Test added</li></ul><p><img class="badge" src="https://img.shields.io/github/pulls/detail/state/conductor-oss/conductor/1831" alt="Pull request state" loading="lazy" height="20"> <a class="go" href="https://github.com/conductor-oss/conductor/pull/1831">Read the pull request<span class="sr"> for conductor #1831</span></a></p></article>
-</div>
 <h3 class="sub3">Building now (private)</h3>
 <p class="lead">Private projects in progress. Happy to walk through them in an interview.</p>
 <div class="grid">
 <article class="card rv"><h3>AI-assisted IT service desk</h3><p>Agents handle intake, triage and first-line remediation. A fix that fails review gets up to three examined fixes before the ticket escalates to a technician, and privileged actions such as password resets need a human approver.</p><ul class="chips"><li>ITSM</li><li>AI agents</li><li>Approval gates</li></ul></article>
+</div>
+<h3 class="sub3">Next</h3>
+<div class="grid">
 <article class="card rv"><h3>Operator console</h3><p>Halt a run, preserve its session, and review the report every run produces. Any run can be handed to a person at the same step.</p><ul class="chips"><li>Observability</li><li>Human in the lead</li><li>Run reports</li></ul></article>
 </div>
 <div class="gh rv"><img class="av" src="img/github-avatar.jpg" alt="GitHub avatar of OBOneProtocol" width="72" height="72"><div><strong>On GitHub</strong><br><a href="https://github.com/OBOneProtocol">github.com/OBOneProtocol</a></div></div>
@@ -107,7 +107,7 @@
 <p class="cap" style="margin-bottom:22px">I designed this workflow. I brief a personal agent, a lead splits the work across specialists, and results come back to me for approval before anything is finished.</p>
 <div class="grid">
 <article class="card rv"><h3>Brief first</h3><p>Every task starts as a written brief with scope, done criteria and what is off limits.</p></article>
-<article class="card rv"><h3>Specialist work</h3><p>Build, test, security review and writing each go to the specialist suited to them, checked independently. A summary from another agent is not evidence.</p></article>
+<article class="card rv"><h3>Specialist work</h3><p>Each part of the work goes to a specialist suited to it, and every result is checked against the work itself, never against a summary of it.</p></article>
 <article class="card rv"><h3>Approval gate</h3><p>Pull requests, public posts and anything that spends money wait for my approval of the exact item. Approved work is then finished and verified.</p></article>
 <article class="card rv"><h3>Examined fixes</h3><p>On failure: what broke, the likely cause, what the next attempt changes. At most three, then it halts and escalates with the evidence.</p></article>
 </div>
@@ -121,7 +121,7 @@
 <li>Built approval gates: nothing pushes code, opens a pull request, posts or spends without my sign-off, and a blocked action halts with full context instead of retrying.</li>
 <li>Kept AI costs low by matching each task to the least expensive model that does it at full quality.</li>
 <li>Wrote specifications, runbooks and schema documentation, with automated tests that keep definitions consistent across platforms.</li>
-<li>Contributed tested fixes upstream to career-ops, sure and ttt (merged), co-authored a merged agent-browser fix, and have a fix in review at conductor.</li></ul></article>
+<li>Contributed tested fixes upstream to conductor, career-ops, sure and ttt (merged), and co-authored a merged agent-browser fix.</li></ul></article>
 <article class="job rv"><h3>Career break: professional development and family caregiving</h3><p class="when">Mar 2022 &ndash; Aug 2026</p><ul>
 <li>Earned CompTIA A+ (Dec 2023).</li>
 <li>Self-directed study in full-stack development, CI/CD pipelines, cloud infrastructure and AI agent orchestration.</li>
