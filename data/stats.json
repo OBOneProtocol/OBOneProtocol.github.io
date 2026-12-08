@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-04",
-  "merged": 7,
+  "as_of": "2026-12-07",
+  "merged": 8,
   "repos": 4,
   "counts": "Pull requests I opened that were merged into other people's projects, counted from the merged list on index.html. The co-authored agent-browser fix is listed there but not counted, because the maintainer opened that pull request."
 }

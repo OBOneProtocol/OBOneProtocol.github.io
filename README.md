@@ -1,6 +1,6 @@
 # oboneprotocol.github.io
 
-Personal site and web resume, served by GitHub Pages from `main`. Plain HTML, CSS and a
+Personal site and web resume at https://oboneprotocol.github.io/, served by GitHub Pages from `main`. Plain HTML, CSS and a
 little JavaScript. There is no build step.
 
 ## Layout
