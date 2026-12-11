@@ -7,7 +7,7 @@ Exits 1 if any problem is found, 0 otherwise.
 Checks:
   - every internal href/src points at a file that exists
   - every same-page #fragment link has a matching id, and ids are unique
-  - resume.pdf is not older than resume.html
+  - resume.pdf was printed on or after resume_updated in data/resume.json
   - no "in review" line names a pull request the site also lists as merged
   - data/stats.json matches the merged list on index.html
   - sitemap.xml only lists pages that exist
@@ -15,7 +15,6 @@ Checks:
 import json
 import os
 import re
-import subprocess
 import sys
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
@@ -128,29 +127,36 @@ def check_links(name, page):
             problem(f"{name}:{line}: '{ref}' points at a missing file")
 
 
-def changed_at(name):
-    """Last change time: the git commit time, or the file time if it has
-    uncommitted changes or git is not available."""
-    path = os.path.join(ROOT, name)
-    mtime = os.path.getmtime(path)
-    try:
-        dirty = subprocess.run(["git", "status", "--porcelain", "--", name], cwd=ROOT,
-                               capture_output=True, text=True, check=True).stdout.strip()
-        if dirty:
-            return mtime
-        ct = subprocess.run(["git", "log", "-1", "--format=%ct", "--", name], cwd=ROOT,
-                            capture_output=True, text=True, check=True).stdout.strip()
-        return int(ct) if ct else mtime
-    except (OSError, subprocess.CalledProcessError):
-        return mtime
+def pdf_created(path):
+    """Date the PDF was printed, from its /CreationDate entry (YYYY-MM-DD), or None."""
+    with open(path, "rb") as f:
+        m = re.search(rb"/CreationDate\s*\(D:(\d{4})(\d{2})(\d{2})", f.read())
+    return "-".join(g.decode() for g in m.groups()) if m else None
 
 
 def check_resume_pdf():
-    if not os.path.isfile(os.path.join(ROOT, "resume.pdf")):
+    """resume.pdf must be printed on or after data/resume.json's resume_updated,
+    the date resume.html last changed. Both dates are committed or embedded in the
+    file, so the result does not depend on file times or git history."""
+    pdf = os.path.join(ROOT, "resume.pdf")
+    meta = os.path.join(ROOT, "data", "resume.json")
+    if not os.path.isfile(pdf):
         problem("resume.pdf is missing")
         return
-    if changed_at("resume.pdf") < changed_at("resume.html"):
-        problem("resume.pdf is older than resume.html: print it again from resume.html")
+    if not os.path.isfile(meta):
+        problem("data/resume.json is missing")
+        return
+    with open(meta, encoding="utf-8") as f:
+        updated = str(json.load(f).get("resume_updated", ""))
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
+        problem("data/resume.json: 'resume_updated' must be a YYYY-MM-DD date")
+        return
+    created = pdf_created(pdf)
+    if created is None:
+        problem("resume.pdf has no creation date")
+    elif created < updated:
+        problem(f"resume.pdf was printed {created}, before resume.html changed "
+                f"({updated}): print it again from resume.html")
 
 
 def check_review_lines(index, texts):

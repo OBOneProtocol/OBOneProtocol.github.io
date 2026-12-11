@@ -9,6 +9,7 @@ little JavaScript. There is no build step.
 - `resume.html`: the web resume; `resume.pdf` is printed from it
 - `404.html`: the not-found page
 - `css/`, `js/`, `img/`: styles, the small script, images
+- `data/resume.json`: `resume_updated`, the date `resume.html` last changed
 - `data/stats.json`: dated fallback for the counters when the GitHub API is unavailable
 - `scripts/check_site.py`: site checks
 
@@ -28,10 +29,11 @@ they need a network connection; without one they show the dated numbers in
 python3 scripts/check_site.py
 ```
 
-It checks that internal links and assets exist, that ids are unique, that `resume.pdf` is
-not older than `resume.html`, that no "in review" line names a pull request listed as
+It checks that internal links and assets exist, that ids are unique, that `resume.pdf` was
+printed on or after `resume_updated`, that no "in review" line names a pull request listed as
 merged, that `data/stats.json` matches the merged list on the home page, and that
-`sitemap.xml` only lists real pages. It exits non-zero on any problem.
+`sitemap.xml` only lists real pages. It exits non-zero on any problem. The checks have a
+small test file: `python3 -m unittest`.
 
 ## Updating the resume PDF
 
@@ -42,7 +44,8 @@ After editing `resume.html`, print it again with headless Chrome:
   --no-pdf-header-footer --print-to-pdf=resume.pdf resume.html
 ```
 
-Open the PDF and check it by eye before committing.
+Open the PDF and check it by eye before committing. Whenever you edit `resume.html`, set
+`resume_updated` in `data/resume.json` to that day; the check fails if the PDF's creation date is earlier.
 
 ## When a pull request merges
 
