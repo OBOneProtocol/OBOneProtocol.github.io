@@ -5,11 +5,11 @@
 function $(i){return document.getElementById(i)}
 var box=$("holo"),cv=$("holo-gl"),ov=$("holo-2d");if(!box)return;
 var gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:true}),o2=ov.getContext("2d");
-var PRS=[["career-ops",3591,"Keep the data rules when a prompt is cut to fit"],["career-ops",3711,"Detect project-scoped Playwright installs"],["career-ops",7098,"Stop saying “up to date” when the check failed"],["career-ops",7800,"Give slow Windows machines enough time"],["career-ops",8378,"Report a timed-out test batch as killed, not failed"],["career-ops",8791,"Harden the web API against bad requests"],["career-ops",8793,"Make first-time setup start when it should"],["conductor",1831,"Keep workflows alive after a dropped database connection"],["sure",5038,"Show the right logos after a key change"],["ttt",1601,"Make new files follow your tab settings"]];
-var ORG={"career-ops":"career-ops-hq",conductor:"conductor-oss",sure:"we-promise",ttt:"eugenioenko"};
+var PRS=[["career-ops",3591,"Keep the data rules when a prompt is cut to fit"],["career-ops",3711,"Detect project-scoped Playwright installs"],["career-ops",7098,"Stop saying “up to date” when the check failed"],["career-ops",7800,"Give slow Windows machines enough time"],["career-ops",8378,"Report a timed-out test batch as killed, not failed"],["career-ops",8791,"Harden the web API against bad requests"],["career-ops",8793,"Make first-time setup start when it should"],["conductor",1831,"Keep workflows alive after a dropped database connection"],["sure",5038,"Show the right logos after a key change"],["ttt",1601,"Make new files follow your tab settings"],["passenger",3188,"Make Define Step bind the step it writes"]];
+var ORG={"career-ops":"career-ops-hq",conductor:"conductor-oss",sure:"we-promise",ttt:"eugenioenko",passenger:"Zaneris"};
 var PARTS=[
  {n:"Proof",t:"The front ring is what people see. I show a failing test before a fix, and a passing one after.",a:["#work","See the work"],k:["proof","test","bezel","front"]},
- {n:"Open source",t:"Ten coils, ten fixes merged into other people’s projects. Pick a coil.",a:["#work","See all of them"],k:["open source","coil","fix","merged","pull request","github","contribution"]},
+ {n:"Open source",t:"Eleven coils, eleven fixes merged into other people’s projects. Pick a coil.",a:["#work","See all of them"],k:["open source","coil","fix","merged","pull request","github","contribution"]},
  {n:"Approval gate",t:"The AI can prepare anything. Nothing gets out until a person opens this.",a:["https://github.com/OBOneProtocol/yourcall","See yourcall, the approval tool I built"],k:["gate","approv","human","safety","yourcall","iris"]},
  {n:"AI core",t:"Where the legwork happens: reading, sorting, drafting, checking.",a:["#how","See how I work"],k:["core","ai","model","agent","engine"]},
  {n:"Automation",t:"The rotor turns repeat work into something that runs the same way every time.",a:["https://github.com/OBOneProtocol/llmops-infra-guide","See a build loop"],k:["automat","rotor","script","workflow","python"]},
@@ -29,7 +29,7 @@ function part(fn){var l=L.length/9,f=F.length/3;fn();return[l,L.length/9-l,f,F.l
 var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
 var i,j,a;
 range[0]=part(function(){[-.06,.06].forEach(function(z){circ(1.1,z,1.6);circ(1,z,1)});for(i=0;i<96;i++){a=i/96*TAU;seg(pol(i%8?1.04:1.01,a,.06),pol(1.09,a,.06),i%8?.7:2)}for(i=0;i<24;i++){a=i/24*TAU;seg(pol(1.1,a,-.06),pol(1.1,a,.06),.8)}for(i=0;i<3;i++)arc(1.19,0,4,i*TAU/3,i*TAU/3+1.35);for(i=0;i<6;i++){var c=pol(1.05,i/6*TAU+.26,.08),q=[];for(j=0;j<7;j++)q.push([c[0]+.035*Math.cos(j/6*TAU),c[1]+.035*Math.sin(j/6*TAU),.08]);path(q,1.4)}});
-range[1]=part(function(){for(i=0;i<10;i++)coils.push(part(function(){var m=i/10*TAU,h=.21,q=function(r,d,z){return pol(r,m+d,z)};var fr=[q(.64,-h,.12),q(.94,-h,.12),q(.94,0,.12),q(.94,h,.12),q(.64,h,.12),q(.64,0,.12)],bk=fr.map(function(v){return[v[0],v[1],-.12]});path(fr,1.8,true);path(bk,1,true);fr.forEach(function(v,k){if(k!==2&&k!==5)seg(v,bk[k],1.2)});face(fr);for(j=0;j<7;j++){var r=.68+j*.037,d=h+.025;path([q(r,-d,.14),q(r,0,.15),q(r,d,.14),q(r,d,-.14),q(r,0,-.15),q(r,-d,-.14)],1,true)}}))});
+range[1]=part(function(){for(i=0;i<PRS.length;i++)coils.push(part(function(){var m=i/PRS.length*TAU,h=.21,q=function(r,d,z){return pol(r,m+d,z)};var fr=[q(.64,-h,.12),q(.94,-h,.12),q(.94,0,.12),q(.94,h,.12),q(.64,h,.12),q(.64,0,.12)],bk=fr.map(function(v){return[v[0],v[1],-.12]});path(fr,1.8,true);path(bk,1,true);fr.forEach(function(v,k){if(k!==2&&k!==5)seg(v,bk[k],1.2)});face(fr);for(j=0;j<7;j++){var r=.68+j*.037,d=h+.025;path([q(r,-d,.14),q(r,0,.15),q(r,d,.14),q(r,d,-.14),q(r,0,-.15),q(r,-d,-.14)],1,true)}}))});
 range[1]=[coils[0][0],coils.reduce(function(s,c){return s+c[1]},0),coils[0][2],coils.reduce(function(s,c){return s+c[3]},0)];
 range[2]=part(function(){circ(.64,.04,2.4);circ(.64,-.04,1);circ(.99,0,1.2);for(i=0;i<8;i++){a=i/8*TAU;seg(pol(.64,a,0),pol(.99,a,0),1);circ2(pol(.6,a,.05),.03)}for(i=0;i<48;i++)seg(pol(.93,i/48*TAU,0),pol(.97,i/48*TAU,0),.8)});
 function circ2(c,r){var q=[];for(var k=0;k<9;k++)q.push([c[0]+r*Math.cos(k/8*TAU),c[1]+r*Math.sin(k/8*TAU),c[2]]);path(q,1.2)}
@@ -54,7 +54,7 @@ var tags=$("tags"),read=$("readout"),btn=[];
 var top1=90,top2=500,mid=300,half=180;
 function zones(){
  var q=read.cloneNode(false),most=72;q.removeAttribute("id");q.removeAttribute("role");q.style.visibility="hidden";box.appendChild(q);
- PARTS.forEach(function(p,i){q.textContent="";q.appendChild(el("h3","",p.n));q.appendChild(el("p","",i===1?"Fix 10 of 10: "+PRS[7][2]+". Merged into "+PRS[7][0]+" (#"+PRS[7][1]+").":p.t));if(i===1){var d=el("div","prs");PRS.forEach(function(r,k){d.appendChild(el("button","",String(k+1)))});q.appendChild(d)}q.appendChild(el("a","",p.a[1]));most=Math.max(most,q.offsetHeight)});
+ PARTS.forEach(function(p,i){q.textContent="";q.appendChild(el("h3","",p.n));q.appendChild(el("p","",i===1?"Fix "+PRS.length+" of "+PRS.length+": "+PRS[PRS.length-1][2]+". Merged into "+PRS[PRS.length-1][0]+" (#"+PRS[PRS.length-1][1]+").":p.t));if(i===1){var d=el("div","prs");PRS.forEach(function(r,k){d.appendChild(el("button","",String(k+1)))});q.appendChild(d)}q.appendChild(el("a","",p.a[1]));most=Math.max(most,q.offsetHeight)});
  q.remove();var nav=document.querySelector("header"),bar=nav?nav.offsetHeight:0;
  top1=bar+34;top2=H-parseFloat(getComputedStyle(read).bottom)-most-34;mid=(top1+top2)/2;half=Math.max(90,(top2-top1)/2-44);
 }
@@ -146,7 +146,7 @@ function kick(){if(!raf&&P&&gl)raf=requestAnimationFrame(frame)}
 /* what it says */
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function tell(h,t,link){read.textContent="";read.classList.toggle("gate",sel===2);read.classList.toggle("go",sel===2&&gateT===1);read.appendChild(el("h3","",h));var p=el("p","",t);read.appendChild(p);if(link){var a=el("a","",link[1]);a.href=link[0];read.appendChild(a)}return p}
-function showCoil(k){coil=k;var r=PRS[k];[].forEach.call(read.querySelectorAll(".prs button"),function(b,i){b.setAttribute("aria-pressed",String(i===k))});read.querySelector("p").textContent="Fix "+(k+1)+" of 10: "+r[2]+". Merged into "+r[0]+" (#"+r[1]+").";var a=read.querySelector("a");a.href="https://github.com/"+ORG[r[0]]+"/"+r[0]+"/pull/"+r[1];a.textContent="Read this fix";kick()}
+function showCoil(k){coil=k;var r=PRS[k];[].forEach.call(read.querySelectorAll(".prs button"),function(b,i){b.setAttribute("aria-pressed",String(i===k))});read.querySelector("p").textContent="Fix "+(k+1)+" of "+PRS.length+": "+r[2]+". Merged into "+r[0]+" (#"+r[1]+").";var a=read.querySelector("a");a.href="https://github.com/"+ORG[r[0]]+"/"+r[0]+"/pull/"+r[1];a.textContent="Read this fix";kick()}
 function pick(i){
  sel=i;coil=-1;btn.forEach(function(b,k){b.setAttribute("aria-pressed",String(k===i))});
  if(i<0){tell("Open","Each part is something I do. Pick a name to see the work behind it.");kick();return}
@@ -167,7 +167,7 @@ function run(s){
  if(!s)return;
  if(has("apart","explode","expand","disassemble","open up")){apart(true);tell("Open","Each part is something I do. Pick a name to see the work behind it.")}
  else if(has("assemble","put it","back together","rebuild","together")){apart(false);ready()}
- else if(has("scan")){scan=2.2;tell("Scan complete","Four-plus years on a service desk. Ten fixes merged into four open-source projects. A person approves what ships.",["#contact","Get in touch"])}
+ else if(has("scan")){scan=2.2;tell("Scan complete","Four-plus years on a service desk. Eleven fixes merged into five open-source projects. A person approves what ships.",["#contact","Get in touch"])}
  else if(has("close")&&has("gate","it"))holdGate(false)
  else if(has("open","unlock","approve")&&has("gate","approve"))holdGate(true)
  else if(has("spin","rotate","turn")){yawT=null;vy=still.matches?0:9;tell("Spinning","Grab it to stop.")}
@@ -190,7 +190,7 @@ $("cmd").onsubmit=function(e){e.preventDefault();run($("cmd-in").value);$("cmd-i
 /* pointer */
 function near(x,y){
  var best=-1,bd=26,i,k,R=[1.05,.8,.64,.36,.75,.85,1.02];
- if(sel===1&&exT){var m=place(1),bc=-1,cd=34;for(k=0;k<10;k++){var q=proj(m,pol(.79,k/10*TAU,0)),d=Math.hypot(q[0]-x,q[1]-y);if(d<cd){cd=d;bc=k}}if(bc>=0)return{part:1,coil:bc}}
+ if(sel===1&&exT){var m=place(1),bc=-1,cd=34;for(k=0;k<PRS.length;k++){var q=proj(m,pol(.79,k/PRS.length*TAU,0)),d=Math.hypot(q[0]-x,q[1]-y);if(d<cd){cd=d;bc=k}}if(bc>=0)return{part:1,coil:bc}}
  for(i=0;i<N;i++){var M=place(i);for(k=0;k<80;k++){q=proj(M,pol(R[i]*(k<40?1:.5),k/40*TAU,0));d=Math.hypot(q[0]-x,q[1]-y)+(k<40?0:8);if(d<bd){bd=d;best=i}}}
  var c=proj(place(3),[0,0,0]);if(Math.hypot(c[0]-x,c[1]-y)<H/2/(c[2]*FOV)*.4)best=3;
  if(!exT)best=Math.hypot(c[0]-x,c[1]-y)<H/2/(c[2]*FOV)*1.2?ALL:-1;
