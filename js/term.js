@@ -19,7 +19,7 @@ var FILES={
 var CMDS={
  help:["list commands",function(){Object.keys(CMDS).forEach(function(k){if(CMDS[k][0])line(("  "+k+"            ").slice(0,14)+CMDS[k][0])});line("Tab completes. Up and down walk the history. Esc closes.","t-d")}],
  whoami:["who runs this site",function(){line("jesse-obymako");line(txt($(".hero .eyebrow")),"t-d")}],
- ls:["list files",function(){line(Object.keys(FILES).join("   ")+"   projects/   merged/")}],
+ ls:["list files",function(){line(Object.keys(FILES).join("   "));line("also try: projects, merged, whoami, help","t-d")}],
  cat:["print a file: cat about.txt",function(a){var f=FILES[a[0]];if(f)f();else line("cat: "+(a[0]||"")+": no such file. Try ls.","t-e")}],
  projects:["the public projects",function(){cards("#work .card.feat").forEach(function(n){line("  "+n)});link("open Selected work","#work").onclick=function(e){e.preventDefault();go("work")}}],
  merged:["fixes merged upstream",function(){var m=cards("#work .grid .card");m.forEach(function(n){line("  "+n)});line(m.length+" listed. Each card on the page links to the pull request.","t-d")}],
