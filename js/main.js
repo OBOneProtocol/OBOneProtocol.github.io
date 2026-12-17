@@ -90,7 +90,7 @@ if(box){
       if(typeof d.merged!=="number"||typeof d.repos!=="number"||!/^\d{4}-\d{2}-\d{2}$/.test(d.as_of))throw new Error("bad");
       box.querySelectorAll("[data-live-only]").forEach(function(e){e.hidden=true});
       box.classList.add("two");
-      if(cap)cap.textContent="As of "+d.as_of+": "+d.merged+" merged pull requests across "+d.repos+" projects, counted from the list below. Live counts are unavailable right now.";
+      if(cap)cap.textContent="As of "+d.as_of+": "+d.merged+" merged pull requests across "+d.repos+" projects, counted from the list above. Live counts are unavailable right now.";
       showStats(d);
     });
   }).catch(function(){box.hidden=true;fbk.hidden=false;if(cap)cap.hidden=true});

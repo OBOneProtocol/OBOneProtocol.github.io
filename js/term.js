@@ -5,6 +5,7 @@
 var box,out,inp,last=null,hist=[],hp=0;
 function $(s,r){return(r||document).querySelector(s)}
 function $$(s,r){return[].slice.call((r||document).querySelectorAll(s))}
+function own(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
 function txt(n){return n?n.textContent.replace(/\s+/g," ").trim():""}
 function line(s,c){var p=document.createElement("div");if(c)p.className=c;p.textContent=s;out.appendChild(p);return p}
 function link(label,href,dl){var p=line("","t-l"),a=document.createElement("a");a.href=href;a.textContent=label;if(dl)a.setAttribute("download","");p.appendChild(a);return a}
@@ -20,7 +21,7 @@ var CMDS={
  help:["list commands",function(){Object.keys(CMDS).forEach(function(k){if(CMDS[k][0])line(("  "+k+"            ").slice(0,14)+CMDS[k][0])});line("Tab completes. Up and down walk the history. Esc closes.","t-d")}],
  whoami:["who runs this site",function(){line("jesse-obymako");line(txt($(".hero .eyebrow")),"t-d")}],
  ls:["list files",function(){line(Object.keys(FILES).join("   "));line("also try: projects, merged, whoami, help","t-d")}],
- cat:["print a file: cat about.txt",function(a){var f=FILES[a[0]];if(f)f();else line("cat: "+(a[0]||"")+": no such file. Try ls.","t-e")}],
+ cat:["print a file: cat about.txt",function(a){var f=own(FILES,a[0])?FILES[a[0]]:null;if(f)f();else line("cat: "+(a[0]||"")+": no such file. Try ls.","t-e")}],
  projects:["the public projects",function(){cards("#work .card.feat").forEach(function(n){line("  "+n)});link("open Selected work","#work").onclick=function(e){e.preventDefault();go("work")}}],
  merged:["fixes merged upstream",function(){var m=cards("#work .grid .card");m.forEach(function(n){line("  "+n)});line(m.length+" listed. Each card on the page links to the pull request.","t-d")}],
  "git log":["same as merged",function(){CMDS.merged[1]()}],
@@ -35,9 +36,9 @@ var CMDS={
 function run(raw){
  var s=raw.trim().replace(/\s+/g," ");line("$ "+s,"t-p");if(!s)return;
  hist.push(s);hp=hist.length;
- var low=s.toLowerCase(),k=CMDS[low]?low:low.split(" ")[0];
+ var low=s.toLowerCase(),k=own(CMDS,low)?low:low.split(" ")[0];
  if(k==="sudo"&&low!=="sudo hire jesse"){line("Nice try. This account can only read.","t-e");return}
- if(CMDS[k]){CMDS[k][1](low===k?[]:s.split(" ").slice(1));}
+ if(own(CMDS,k)){CMDS[k][1](low===k?[]:s.split(" ").slice(1));}
  else line(s.split(" ")[0]+": command not found. Type help.","t-e");
  out.scrollTop=out.scrollHeight;
 }
@@ -56,7 +57,7 @@ function build(){
   else if(e.key==="ArrowDown"){e.preventDefault();hp=Math.min(hist.length,hp+1);inp.value=hist[hp]||""}
  });
  box.addEventListener("keydown",function(e){if(e.key!=="Tab"||e.target===inp)return;var f=$$("button,input,a[href]",box),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}});
- line("You found the terminal. Type help, or try: cat about.txt","t-g");
+ line("You found the terminal. Type help, or try: cat about.txt. Esc closes.","t-g");
 }
 function open(){if(!box)build();if(!box.hidden)return;last=document.activeElement;box.hidden=false;document.documentElement.classList.add("ht-on");inp.focus()}
 function close(){if(!box||box.hidden)return;box.hidden=true;document.documentElement.classList.remove("ht-on");if(last&&last.focus)last.focus()}
