@@ -38,10 +38,22 @@
 <h1>AI automation with <em>a human in the lead.</em></h1>
 <p class="sub">More than four years on an enterprise service desk, and now merged fixes in open-source projects like conductor and career-ops, each with a test. I design and run AI workflows and cloud tooling: I set the scope, decide what each specialist can change, and sign off on everything that ships under my name.</p>
 <div class="term" role="img" aria-label="Terminal tagline cycling through my working rules"><div class="term-h" aria-hidden="true"><i></i><i></i><i></i></div><div class="term-b" id="tagline" aria-hidden="true"><span class="p">$ reproduce --issue</span>    <span class="c"># failing test before the fix</span></div></div>
-<div class="btns"><a class="btn primary" href="#work">View the work</a><a class="btn" href="resume.pdf" download>Download resume</a><a class="btn" href="resume.html">Web resume</a></div>
+<div class="btns"><a class="btn primary" href="#workshop">Take my work apart</a><a class="btn" href="#work">View the work</a><a class="btn" href="resume.pdf" download>Download resume</a><a class="btn" href="resume.html">Web resume</a></div>
 </div>
 <div class="portrait"><img id="profile-img" src="img/profile.jpg" alt="Portrait of Jesse Obymako" width="220" height="220"><div class="fallback" id="profile-fallback" hidden aria-label="Initials JO" role="img">JO</div></div>
 </div></section>
+
+<section class="bay" id="workshop" aria-labelledby="bay-h">
+<div class="bay-top wrap"><h2 id="bay-h">Take me apart.</h2><p>Every part of this machine is something I do. Grab it, pull it open, pick up a piece.</p></div>
+<div class="holo" id="holo">
+<canvas id="holo-gl" aria-hidden="true"></canvas><canvas id="holo-2d" aria-hidden="true"></canvas>
+<div class="tags" id="tags"></div>
+<div class="readout" id="readout" role="status"></div>
+<div class="deck"><div class="keys" id="keys"></div>
+<form id="cmd" autocomplete="off"><label for="cmd-in">&gt;</label><input id="cmd-in" type="text" maxlength="60" spellcheck="false" autocapitalize="off" aria-label="Type a command" placeholder="try: hire jesse"><button type="submit">Run</button></form></div>
+</div>
+<noscript><p class="wrap">The machine needs JavaScript. Everything it says is also on this page.</p></noscript>
+</section>
 
 <section id="stats" aria-labelledby="stats-h"><div class="wrap">
 <h2 id="stats-h" class="sr">Live GitHub stats</h2>
@@ -156,4 +168,5 @@
 </main>
 <footer><div class="wrap">&copy; <span id="year">2026</span> Jesse Obymako.</div></footer>
 <script src="js/main.js" defer></script>
+<script src="js/workshop.js" defer></script>
 </body></html>
