@@ -13,7 +13,7 @@ var PARTS=[
  {n:"Approval gate",t:"The AI can prepare anything. Nothing gets out until a person opens this.",a:["https://github.com/OBOneProtocol/yourcall","See yourcall, the approval tool I built"],k:["gate","approv","human","safety","yourcall","iris"]},
  {n:"AI core",t:"Where the legwork happens: reading, sorting, drafting, checking.",a:["#how","See how I work"],k:["core","ai","model","agent","engine"]},
  {n:"Automation",t:"The rotor turns repeat work into something that runs the same way every time.",a:["https://github.com/OBOneProtocol/llmops-infra-guide","See a build loop"],k:["automat","rotor","script","workflow","python"]},
- {n:"Cloud and systems",t:"The board it all runs on: Azure, AWS, Docker, Windows Server, Active Directory and networking.",a:["#skills","See my skills"],k:["cloud","system","board","skill","azure","aws","docker","network","windows"]},
+ {n:"Cloud and systems",t:"The board is my systems background: Azure, AWS, Docker, Windows Server, Active Directory and networking.",a:["#skills","See my skills"],k:["cloud","system","board","skill","azure","aws","docker","network","windows"]},
  {n:"Service desk",t:"The housing holds everything up: more than four years on an enterprise service desk.",a:["#experience","See my experience"],k:["service","desk","housing","support","experience","job","work history"]}];
 var N=PARTS.length,TAU=Math.PI*2,still=matchMedia("(prefers-reduced-motion: reduce)");
 
