@@ -50,6 +50,14 @@ var dust=part(function(){for(i=0;i<170;i++){var p=[(rnd()*2-1)*4.5,(rnd()*2-1)*1
 /* state */
 var ex=still.matches?0:1.9,exT=0,yaw=-.45,pitch=.22,yawT=null,vy=0,vp=0,cam=7,sel=-1,hov=-1,coil=-1,gate=0,gateT=0,glow=0,scan=-9,time=0,lit=PARTS.map(function(){return still.matches?1:0}),pop=PARTS.map(function(){return 0}),paused=still.matches,W=1,H=1,D=1,raf=0,last=0,seen=false,booted=still.matches,drag=null,mobile=false,ptr=null;
 var tags=$("tags"),read=$("readout"),btn=[];
+/* where things go: names under the menu bar, the machine, names, then the text box. The text box gets the room its longest text needs. */
+var top1=90,top2=500,mid=300,half=180;
+function zones(){
+ var q=read.cloneNode(false),most=72;q.removeAttribute("id");q.removeAttribute("role");q.style.visibility="hidden";box.appendChild(q);
+ PARTS.forEach(function(p,i){q.textContent="";q.appendChild(el("h3","",p.n));q.appendChild(el("p","",i===1?"Fix 10 of 10: "+PRS[7][2]+". Merged into "+PRS[7][0]+" (#"+PRS[7][1]+").":p.t));if(i===1){var d=el("div","prs");PRS.forEach(function(r,k){d.appendChild(el("button","",String(k+1)))});q.appendChild(d)}q.appendChild(el("a","",p.a[1]));most=Math.max(most,q.offsetHeight)});
+ q.remove();var nav=document.querySelector("header"),bar=nav?nav.offsetHeight:0;
+ top1=bar+34;top2=H-parseFloat(getComputedStyle(read).bottom)-most-34;mid=(top1+top2)/2;half=Math.max(90,(top2-top1)/2-44);
+}
 
 /* matrices, column-major */
 function mul(a,b){var o=[],c,r;for(c=0;c<4;c++)for(r=0;r<4;r++)o.push(a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3]);return o}
@@ -78,7 +86,7 @@ function init(){
 }
 function size(){
  var r=cv.getBoundingClientRect();mobile=innerWidth<=760;W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,2);
- [cv,ov].forEach(function(c){c.width=Math.round(W*D);c.height=Math.round(H*D)});o2.setTransform(D,0,0,D,0,0);persp();
+ [cv,ov].forEach(function(c){c.width=Math.round(W*D);c.height=Math.round(H*D)});o2.setTransform(D,0,0,D,0,0);persp();if(!mobile)zones();
  if(gl){fb.forEach(function(b){b.w=Math.max(2,cv.width>>2);b.h=Math.max(2,cv.height>>2);gl.bindTexture(gl.TEXTURE_2D,b.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,b.w,b.h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1])});gl.bindFramebuffer(gl.FRAMEBUFFER,b.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,b.t,0)});gl.bindFramebuffer(gl.FRAMEBUFFER,null)}kick()}
 var CY=[.24,.74,1],AM=[1,.5,.06],GR=[.08,1,.4];
 function color(i){return i===2?(gateT?GR:AM):i===3?[.2,.68,1]:CY}
@@ -112,7 +120,7 @@ function overlay(){
   for(var k=1;k<list.length;k++){var g=(list[k].w+list[k-1].w)/2+14;if(list[k].x-list[k-1].x<g)list[k].x=list[k-1].x+g}
   var over=list[list.length-1].x+list[list.length-1].w/2-(W-16);if(over>0)for(k=list.length-1;k>=0;k--){list[k].x-=over;if(k&&list[k].x-list[k-1].x>=(list[k].w+list[k-1].w)/2+14)break}
   var under=16-(list[0].x-list[0].w/2);if(under>0)for(k=0;k<list.length;k++){list[k].x+=under;if(k+1<list.length&&list[k+1].x-list[k].x>=(list[k].w+list[k+1].w)/2+14)break}
-  list.forEach(function(q){var y=row?H*.715:H*.07,hot=sel===q.i||hov===q.i,edge=proj(place(q.i),[0,0,0]),dy=row?1:-1,rr=H/2/(edge[2]*FOV)*1.12;
+  list.forEach(function(q){var y=row?top2:top1,hot=sel===q.i||hov===q.i,edge=proj(place(q.i),[0,0,0]),dy=row?1:-1,rr=H/2/(edge[2]*FOV)*1.12;
    btn[q.i].style.transform="translate("+(q.x-q.w/2).toFixed(1)+"px,"+(y-20).toFixed(1)+"px)";
    o2.strokeStyle=light()?(hot?"#0e2430":q.i===2?"#925f00aa":"#036c9699"):hot?"#ffffff":q.i===2?"#ffc061aa":"#6fe0ff88";o2.lineWidth=hot?2:1.2;o2.beginPath();o2.moveTo(q.x,y-dy*20);o2.lineTo(q.x,y-dy*34);o2.lineTo(q.cx,q.cy+dy*rr);o2.stroke();o2.fillStyle=o2.strokeStyle;o2.beginPath();o2.arc(q.cx,q.cy+dy*rr,3,0,TAU);o2.fill()})});
 }
@@ -127,8 +135,8 @@ function frame(now){
  if(scan>-3)scan-=dt*2.2;
  if(!drag){if(yawT!==null){yaw=ease(yaw,yawT,3,dt);pitch=ease(pitch,.2,3,dt);if(Math.abs(yaw-yawT)<.005)yawT=null}else{yaw+=vy*dt;pitch+=vp*dt;vy*=Math.pow(.12,dt);vp*=Math.pow(.12,dt);if(!paused&&!exT&&sel<0&&Math.abs(vy)<.3)yaw+=dt*.16}}
  pitch=Math.max(-1.2,Math.min(1.2,pitch));
- var wide=1.65+(3.85-1.65)*Math.min(1,ex),tall=1.85+.5*Math.min(1,ex),want=Math.max(tall/FOV,wide/(FOV*W/H));cam=ease(cam,want,4,dt);if(!booted)cam=want;
- var side=mobile?0:.2*(1-Math.min(1,Math.max(0,ex)))*Math.min(1,Math.max(0,W/H-1.1)*2);V=mul(mul(tr(side*cam*FOV*W/H,mobile?0:.17*cam*FOV,-cam),rx(pitch)),ry(yaw));
+ var wide=1.65+(3.85-1.65)*Math.min(1,ex),tall=1.85+.5*Math.min(1,ex),open=Math.min(1,Math.max(0,ex)),want=Math.max(mobile?tall/FOV:(1-open)*1.85/FOV+open*(1.25*H/(2*half*FOV)+1.3),wide/(FOV*W/H));cam=ease(cam,want,4,dt);if(!booted)cam=want;
+ var side=mobile?0:.2*(1-Math.min(1,Math.max(0,ex)))*Math.min(1,Math.max(0,W/H-1.1)*2);V=mul(mul(tr(side*cam*FOV*W/H,mobile?0:((1-open)*.17+open*(1-2*mid/H))*cam*FOV,-cam),rx(pitch)),ry(yaw));
  render();overlay();
  var busy=drag||!booted||yawT!==null||Math.abs(vy)+Math.abs(vp)>.01||Math.abs(ex-exT)>.002||Math.abs(gate-gateT)>.002||glow>.01||scan>-3||Math.abs(cam-want)>.003;
  if(seen&&!document.hidden&&(!paused||busy))raf=requestAnimationFrame(frame);
