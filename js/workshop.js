@@ -103,11 +103,12 @@ function scene(w,h,thick){
  PARTS.forEach(function(_,i){if(i===1)coils.forEach(function(c,k){ln(c,ms[1],coil===k?[.9,1,1]:CY,op[1]*(sel===1&&coil>=0&&coil!==k?.45:1)*.75)});else ln(range[i],ms[i],color(i),op[i])});bl.forEach(function(m){ln(blade,m,color(2),op[2])});
  var m=ms[3];gl.useProgram(pG.p);gl.bindBuffer(gl.ARRAY_BUFFER,bufQ);attr(pG,"a",2,8,0);gl.uniformMatrix4fv(pG.u.P,false,P);gl.uniform3f(pG.u.X,m[12],m[13],m[14]);gl.uniform1f(pG.u.Z,1.15+glow*1.6+.05*Math.sin(time*2.2));gl.uniform3fv(pG.u.C,[.35,.8,1]);gl.uniform1f(pG.u.O,op[3]*(.3+glow*.9));gl.drawArrays(gl.TRIANGLES,0,6);
 }
-/* the light theme inverts the picture in CSS, which needs a solid black behind the lines */
+/* the picture is drawn on solid black and blended into the page in CSS (screen in dark, inverted multiply in light);
+   a transparent canvas with added-up light shows as a dark shadow in Safari */
 function light(){return document.documentElement.getAttribute("data-theme")==="light"}
 function quad(t,dx,dy,o){gl.useProgram(pB.p);gl.bindBuffer(gl.ARRAY_BUFFER,bufQ);attr(pB,"a",2,8,0);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform2f(pB.u.D,dx,dy);gl.uniform1f(pB.u.O,o);gl.drawArrays(gl.TRIANGLES,0,6)}
 function render(){
- function to(b){gl.bindFramebuffer(gl.FRAMEBUFFER,b?b.f:null);gl.viewport(0,0,b?b.w:cv.width,b?b.h:cv.height);gl.clearColor(0,0,0,b||!light()?0:1);gl.clear(gl.COLOR_BUFFER_BIT)}
+ function to(b){gl.bindFramebuffer(gl.FRAMEBUFFER,b?b.f:null);gl.viewport(0,0,b?b.w:cv.width,b?b.h:cv.height);gl.clearColor(0,0,0,b?0:1);gl.clear(gl.COLOR_BUFFER_BIT)}
  var A=fb[0],B=fb[1];to(A);scene(A.w,A.h,1.1);
  for(var i=0;i<3;i++){var s=1+i*1.4;to(B);quad(A.t,s/A.w,0,1);to(A);quad(B.t,0,s/A.h,1)}
  to(null);scene(cv.width,cv.height,D);quad(A.t,0,0,(.7+.25*Math.min(1,Math.max(0,ex)))*(light()?.4:1));
